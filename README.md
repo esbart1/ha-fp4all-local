@@ -176,6 +176,8 @@ De sensor **Max Power Today** blijft een numerieke vermogenssensor, zodat de waa
 
 Bij het opstarten in de ochtend worden **AC-spanning en AC-frequentie** bijgewerkt zodra de logger geldige, positieve meetwaarden doorgeeft. Hiervoor hoeft de omvormer nog niet in bedrijfsmodus 1 (Normal Operation) te staan. Tijdelijke nulwaarden of ongeldige waarden vervangen de laatst bekende geldige meetwaarden niet. **Totaaltellers en bedrijfsurentellers** worden wel pas bijgewerkt wanneer de omvormer bedrijfsmodus 1 meldt. Zo worden deze tellers niet onnodig bijgewerkt tijdens de opstartfase.
 
+De totale energieteller wordt opgebouwd door de hoge (`ETOTALH`) en lage (`ETOTALL`) tellerwaarde van de FP4All-logger te combineren. De hoge tellerwaarde kan 0 zijn; in dat geval wordt de lage tellerwaarde nog steeds correct gebruikt. Deze combinatie zorgt ervoor dat ook installaties waarbij de lage tellerwaarde zijn bereik overschrijdt, een doorlopende totale energiewaarde kunnen tonen.
+
 ## Communicatieverlies en herstel
 
 Wanneer de FP4All-logger tijdelijk niet bereikbaar is:
@@ -414,6 +416,8 @@ FP4All does not provide a separate recovery message for every fault. The integra
 The **Max Power Today** sensor remains a numeric power sensor, preserving its usefulness in graphs. Its `time` attribute contains the time at which the daily maximum was reached. The separate **Max Power Time** sensor is also retained for displaying that time.
 
 During morning startup, **AC voltage and AC frequency** are updated as soon as the logger provides valid, positive measurements. The inverter does not need to be in operating mode 1 (Normal Operation) for these live grid measurements. Temporary zero or invalid readings do not overwrite the last known valid measurements. **Cumulative counters and operating-hour counters**, however, are updated only when the inverter reports operating mode 1. This prevents those counters from being updated unnecessarily during startup.
+
+The total energy counter is calculated by combining the FP4All logger's high (`ETOTALH`) and low (`ETOTALL`) counter values. The high counter may be 0; in that case, the low counter is still used correctly. This combination also supports installations where the low counter value exceeds its available range, allowing the total energy reading to continue correctly.
 
 ## Communication loss and recovery
 
