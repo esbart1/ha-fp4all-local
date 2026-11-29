@@ -14,6 +14,7 @@ All notable changes to FP4All Local are documented in this file.
 - Added the time at which the daily maximum power was reached as the `time` attribute of the numeric **Max Power Today** sensor.
 - Retained the separate **Max Power Time** sensor so the time can be displayed independently without changing the numeric power state or its graph.
 - Kept the agreed Status and Production sensor categorization and existing entity IDs.
+- Updated live AC voltage and frequency as soon as valid positive readings are available, without waiting for operating mode 1; temporary zero/invalid readings retain the last valid values. Cumulative energy and operating-hour counters remain gated until Normal Operation (mode 1).
 
 #### Nederlands
 
@@ -23,6 +24,7 @@ All notable changes to FP4All Local are documented in this file.
 - Het tijdstip waarop het maximale dagvermogen is bereikt toegevoegd als attribuut `time` van de numerieke sensor **Max Power Today**.
 - De afzonderlijke sensor **Max Power Time** behouden, zodat het tijdstip apart kan worden weergegeven zonder de numerieke vermogenswaarde of grafiek te wijzigen.
 - De afgesproken sensorindeling Status en Productie en bestaande entity-ID's behouden.
+- AC-spanning en AC-frequentie worden bijgewerkt zodra geldige positieve meetwaarden beschikbaar zijn, zonder te wachten op bedrijfsmodus 1; tijdelijke nulwaarden/ongeldige waarden behouden de laatst geldige waarden. Totaalstanden en bedrijfsurentellers blijven geblokkeerd totdat Normal Operation (modus 1) wordt gemeld.
 
 ## [3.1.14]
 
