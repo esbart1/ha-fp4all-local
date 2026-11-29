@@ -178,6 +178,8 @@ FP4All meldt niet voor iedere storing een afzonderlijk herstelbericht. De integr
 
 De sensor **Max Power Today** blijft een numerieke vermogenssensor, zodat de waarde bruikbaar blijft in grafieken. Het bijbehorende attribuut `time` bevat het tijdstip waarop het dagmaximum is bereikt. Daarnaast blijft de afzonderlijke sensor **Max Power Time** beschikbaar voor weergave van dat tijdstip.
 
+Bij het opstarten in de ochtend worden **AC-spanning en AC-frequentie** bijgewerkt zodra de logger geldige, positieve meetwaarden doorgeeft. Hiervoor hoeft de omvormer nog niet in bedrijfsmodus 1 (Normal Operation) te staan. Tijdelijke nulwaarden of ongeldige waarden vervangen de laatst bekende geldige meetwaarden niet. **Totaaltellers en bedrijfsurentellers** worden wel pas bijgewerkt wanneer de omvormer bedrijfsmodus 1 meldt. Zo worden deze tellers niet onnodig bijgewerkt tijdens de opstartfase.
+
 ## Communicatieverlies en herstel
 
 Wanneer de FP4All-logger tijdelijk niet bereikbaar is:
@@ -418,6 +420,8 @@ The integration provides additional logger and inverter status information, incl
 FP4All does not provide a separate recovery message for every fault. The integration therefore records supplementary recovery/status information based on the available data. This is an additional indication, not a guaranteed or official FP4All recovery message. The operating-mode text `status 1` may indicate that the inverter is active, but it is not conclusive proof that a previous fault has been fully cleared.
 
 The **Max Power Today** sensor remains a numeric power sensor, preserving its usefulness in graphs. Its `time` attribute contains the time at which the daily maximum was reached. The separate **Max Power Time** sensor is also retained for displaying that time.
+
+During morning startup, **AC voltage and AC frequency** are updated as soon as the logger provides valid, positive measurements. The inverter does not need to be in operating mode 1 (Normal Operation) for these live grid measurements. Temporary zero or invalid readings do not overwrite the last known valid measurements. **Cumulative counters and operating-hour counters**, however, are updated only when the inverter reports operating mode 1. This prevents those counters from being updated unnecessarily during startup.
 
 ## Communication loss and recovery
 
