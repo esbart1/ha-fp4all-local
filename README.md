@@ -92,6 +92,12 @@ Selecteer het gewenste scan-interval voor het ophalen van gegevens bij de logger
 
 ![Selecteren van het scan-interval](screenshots/scan-interval-selection.png)
 
+#### Bus-Low-Fail-vermogensbevestiging instellen
+
+Met deze instellingen bepaalt FP4All Local wanneer een herstel na een Bus-Low-Fail-melding als bevestigd wordt geregistreerd. De omvormer moet bedrijfsmodus 1 (Normal Operation) melden én gedurende de ingestelde tijd voldoende werkelijk vermogen leveren. De ingestelde vermogensgrens en bevestigingsduur bepalen samen wanneer het herstel wordt bevestigd. De integratie zet de bedrijfsmodus zelf niet; deze moet door de logger worden gemeld.
+
+![Instelling Bus-Low-Fail-vermogensbevestiging](screenshots/Bus-Low-Fail-vermogensbevestiging.png)
+
 ## Meerdere FP4All-loggers
 
 Je kunt meerdere FP4All-loggers toevoegen via het configuratiescherm van de integratie. Voeg iedere logger afzonderlijk toe met het bijbehorende lokale IP-adres.
@@ -154,21 +160,11 @@ Deze grafiek toont de DC-spanning van de zonnepanelen (PV Voltage) in de tijd.
 
 Voorbeeld van de historische weergave van de dagelijks opgewekte energie.
 
-![Instelling van het update-interval](screenshots/readtime.png)
-
-Hier stel je in hoe vaak de integratie gegevens ophaalt. De afbeelding toont de keuze voor een update-interval van vijf minuten.
-
 ### 5. Maximaal vermogen vandaag
 
 ![Max Power Today met tijdstip](screenshots/max%20power.png)
 
 De sensor **Maximum Power Today** toont het hoogste vermogen dat vandaag is gemeten. **Time reached** geeft het tijdstip waarop dit maximum is bereikt.
-
-### 6. Instelling Bus-Low-Fail-vermogensbevestiging
-
-![Instelling Bus-Low-Fail power confirmation](screenshots/Bus-Low-Fail-vermogensbevestiging.png)
-
-Via deze instelling configureer je de tijdsmarge rond zonsondergang, het minimale herstelvermogen en de duur waarover het herstelvermogen bevestigd moet worden. De zonsopkomst wordt automatisch berekend.
 
 ## Status-, fout- en vermogensinformatie (vanaf 3.2.0)
 
@@ -335,6 +331,12 @@ Select the desired scan interval for retrieving data from the logger. A shorter 
 
 ![Selecting the scan interval](screenshots/scan-interval-selection.png)
 
+#### Configure Bus-Low-Fail power confirmation
+
+These settings determine when FP4All Local records a recovery after a Bus-Low-Fail event as confirmed. The inverter must report operating mode 1 (Normal Operation) and deliver sufficient actual power for the configured duration. The recovery power threshold and confirmation duration together determine when recovery is confirmed. The integration does not set the operating mode itself; the logger must report it.
+
+![Bus-Low-Fail power confirmation settings](screenshots/Bus-Low-Fail-vermogensbevestiging.png)
+
 ## Multiple FP4All loggers
 
 You can add multiple FP4All loggers through the integration configuration screen. Add each logger separately using its local IP address.
@@ -397,21 +399,11 @@ This graph shows the solar panels' DC voltage (PV Voltage) over time.
 
 Example of the historical view of energy generated during the day.
 
-![Update interval setting](screenshots/readtime.png)
-
-This setting controls how often the integration retrieves data. The screenshot shows a five-minute update interval.
-
 ### 5. Maximum power today
 
 ![Max Power Today and time reached](screenshots/max%20power.png)
 
 The **Maximum Power Today** sensor shows the highest power measured today. **Time reached** shows when that maximum was reached.
-
-### 6. Bus-Low-Fail power confirmation setting
-
-![Bus-Low-Fail power confirmation setting](screenshots/Bus-Low-Fail-vermogensbevestiging.png)
-
-This setting lets you configure the time margin around sunset, the minimum recovery power and the duration for which recovery power must be confirmed. Sunrise is calculated automatically.
 
 ## Status, fault and power information (from 3.2.0)
 
