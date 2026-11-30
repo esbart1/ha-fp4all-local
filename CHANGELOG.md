@@ -15,6 +15,7 @@ All notable changes to FP4All Local are documented in this file.
 - Retained the separate **Max Power Time** sensor so the time can be displayed independently without changing the numeric power state or its graph.
 - Kept the agreed Status and Production sensor categorization and existing entity IDs.
 - Updated live AC voltage and frequency as soon as valid positive readings are available, without waiting for operating mode 1; temporary zero/invalid readings retain the last valid values. Cumulative energy and operating-hour counters remain gated until Normal Operation (mode 1).
+- Combined the FP4All high (`ETOTALH`) and low (`ETOTALL`) energy counter values by adding them together and exposing the result as `total`.
 
 #### Nederlands
 
@@ -25,6 +26,7 @@ All notable changes to FP4All Local are documented in this file.
 - De afzonderlijke sensor **Max Power Time** behouden, zodat het tijdstip apart kan worden weergegeven zonder de numerieke vermogenswaarde of grafiek te wijzigen.
 - De afgesproken sensorindeling Status en Productie en bestaande entity-ID's behouden.
 - AC-spanning en AC-frequentie worden bijgewerkt zodra geldige positieve meetwaarden beschikbaar zijn, zonder te wachten op bedrijfsmodus 1; tijdelijke nulwaarden/ongeldige waarden behouden de laatst geldige waarden. Totaalstanden en bedrijfsurentellers blijven geblokkeerd totdat Normal Operation (modus 1) wordt gemeld.
+- De hoge (`ETOTALH`) en lage (`ETOTALL`) energietellerwaarden van de FP4All-logger worden bij elkaar opgeteld en als `total` aangeboden.
 
 ## [3.1.14]
 
