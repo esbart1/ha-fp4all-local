@@ -176,7 +176,7 @@ De sensor **Max Power Today** blijft een numerieke vermogenssensor, zodat de waa
 
 Bij het opstarten in de ochtend worden **AC-spanning en AC-frequentie** bijgewerkt zodra de logger geldige, positieve meetwaarden doorgeeft. Hiervoor hoeft de omvormer nog niet in bedrijfsmodus 1 (Normal Operation) te staan. Tijdelijke nulwaarden of ongeldige waarden vervangen de laatst bekende geldige meetwaarden niet. **Totaaltellers en bedrijfsurentellers** worden wel pas bijgewerkt wanneer de omvormer bedrijfsmodus 1 meldt. Zo worden deze tellers niet onnodig bijgewerkt tijdens de opstartfase.
 
-De totale energieteller wordt opgebouwd door de hoge (`ETOTALH`) en lage (`ETOTALL`) tellerwaarde van de FP4All-logger te combineren. De hoge tellerwaarde kan 0 zijn; in dat geval wordt de lage tellerwaarde nog steeds correct gebruikt. Deze combinatie zorgt ervoor dat ook installaties waarbij de lage tellerwaarde zijn bereik overschrijdt, een doorlopende totale energiewaarde kunnen tonen.
+De totale energieteller wordt berekend door de hoge (`ETOTALH`) en lage (`ETOTALL`) tellerwaarde van de FP4All-logger bij elkaar op te tellen. Beide waarden kunnen tegelijk een waarde bevatten; de integratie telt ze samen op en toont het resultaat als `total`.
 
 ## Communicatieverlies en herstel
 
@@ -201,7 +201,7 @@ Maak bij updates altijd eerst een back-up. Verwijder of bewerk bestanden in `.st
 
 De integratie is oorspronkelijk ontwikkeld en getest met een oudere generatie FP4All-unit.
 
-**Versie 3.2.0 is door de maintainer getest op het testsysteem.** De volgende controles zijn succesvol uitgevoerd:
+**Versie 3.2.0 is door de maintainer getest op zowel TEST als OPR.** De volgende controles zijn succesvol uitgevoerd:
 
 - De integratie opnieuw laden (reload).
 - Home Assistant volledig herstarten.
@@ -210,7 +210,7 @@ De integratie is oorspronkelijk ontwikkeld en getest met een oudere generatie FP
 - De UTP-kabel opnieuw aansluiten en controleren dat de verbinding automatisch herstelt.
 - Controleren dat de sensoren na herstel weer actuele gegevens ontvangen.
 
-Tijdens deze tests kwamen de sensoren na reload, herstart en herstel van de netwerkverbinding weer beschikbaar en werden de updates hervat.
+Tijdens deze tests kwamen de sensoren na reload, herstart en herstel van de netwerkverbinding weer beschikbaar en werden de updates hervat. Ook is gecontroleerd dat AC-spanning en AC-frequentie al vóór bedrijfsmodus 1 worden bijgewerkt zodra geldige positieve waarden beschikbaar zijn. De hoge en lage energietellerwaarden zijn beide aanwezig geweest en werden correct opgeteld in `total`.
 
 **Nieuwere generaties FP4All-loggers zijn niet afzonderlijk getest.** De webpagina's en bediening lijken op basis van visuele vergelijking sterk op die van de geteste generatie, maar dat is op zichzelf geen bewijs van compatibiliteit. De werking op nieuwere hardware blijft daarom onbevestigd totdat iemand die uitvoering daadwerkelijk test.
 
@@ -417,7 +417,7 @@ The **Max Power Today** sensor remains a numeric power sensor, preserving its us
 
 During morning startup, **AC voltage and AC frequency** are updated as soon as the logger provides valid, positive measurements. The inverter does not need to be in operating mode 1 (Normal Operation) for these live grid measurements. Temporary zero or invalid readings do not overwrite the last known valid measurements. **Cumulative counters and operating-hour counters**, however, are updated only when the inverter reports operating mode 1. This prevents those counters from being updated unnecessarily during startup.
 
-The total energy counter is calculated by combining the FP4All logger's high (`ETOTALH`) and low (`ETOTALL`) counter values. The high counter may be 0; in that case, the low counter is still used correctly. This combination also supports installations where the low counter value exceeds its available range, allowing the total energy reading to continue correctly.
+The total energy counter is calculated by adding the FP4All logger's high (`ETOTALH`) and low (`ETOTALL`) counter values. Both values can contain a value at the same time; the integration adds them together and exposes the result as `total`.
 
 ## Communication loss and recovery
 
@@ -442,7 +442,7 @@ Always create a backup before upgrading. Do not manually edit or remove files in
 
 The integration was originally developed and tested with an older generation FP4All unit.
 
-**Version 3.2.0 has been tested by the maintainer on the test system.** The following checks were completed successfully:
+**Version 3.2.0 has been tested by the maintainer on both TEST and OPR.** The following checks were completed successfully:
 
 - Reloading the integration.
 - Restarting Home Assistant completely.
@@ -451,7 +451,7 @@ The integration was originally developed and tested with an older generation FP4
 - Reconnecting the Ethernet cable and confirming that communication is restored automatically.
 - Confirming that the sensors receive current data again after recovery.
 
-During these tests, the sensors became available again after reload, restart, and network recovery, and updates resumed.
+During these tests, the sensors became available again after reload, restart, and network recovery, and updates resumed. It was also verified that AC voltage and frequency update before operating mode 1 as soon as valid positive values are available. Both high and low energy counter values were present and were correctly added together in `total`.
 
 **Newer FP4All hardware generations have not been tested separately.** Their web pages and controls appear visually similar to those of the tested generation, but visual similarity alone does not prove compatibility. Compatibility with newer hardware remains unconfirmed until that hardware is tested.
 
