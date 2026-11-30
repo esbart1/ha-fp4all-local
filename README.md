@@ -9,6 +9,20 @@
 <a id="nederlands"></a>
 ## 🇳🇱 Nederlands
 
+## Inhoud
+
+- [Functies](#functies)
+- [Installatie](#installatie)
+- [Configuratie stap voor stap](#configuratie-stap-voor-stap)
+- [Meerdere FP4All-loggers](#meerdere-fp4all-loggers)
+- [Screenshots en sensoroverzichten](#screenshots)
+- [Maximaal vermogen vandaag](#5-maximaal-vermogen-vandaag)
+- [Bus-Low-Fail-vermogensbevestiging](#6-instelling-bus-low-fail-vermogensbevestiging)
+- [Status-, fout- en vermogensinformatie](#status-fout-en-vermogensinformatie-vanaf-320)
+- [Communicatieverlies en herstel](#communicatieverlies-en-herstel)
+- [Opslag en problemen oplossen](#opslag)
+
+
 FP4All Local maakt de lokaal beschikbare gegevens van een FP4All-logger rechtstreeks beschikbaar in Home Assistant. De integratie communiceert via het lokale netwerk met de webinterface van de logger. Een online dienst zoals PVOutput is hiervoor niet nodig.
 
 De actuele gegevens kunnen worden gebruikt in dashboards, energieoverzichten en automatiseringen. Denk bijvoorbeeld aan het inschakelen van een elektrische verbruiker, laadpaal of warmtepomp wanneer er voldoende zonne-energie beschikbaar is. Houd bij het automatiseren rekening met de actualiteit en betrouwbaarheid van de gegevens.
@@ -31,6 +45,8 @@ Dit lukt normaal gesproken overdag, wanneer de omvormer actief is (meestal tusse
 - Bestaande entity-ID's zijn bedoeld behouden te blijven bij verbeteringen aan Friendly Names.
 - Laatst bekende geldige sensorwaarden blijven beschikbaar bij tijdelijke communicatiestoringen.
 - Communicatiestatus geeft aan wanneer de logger niet bereikbaar is en wanneer verbinding is hersteld.
+- Aanvullende status- en foutinformatie, waaronder Bus-Low-Fail-status en geregistreerde foutmeldingen.
+- Registratie van het maximale vermogen van vandaag, inclusief het tijdstip waarop dit maximum is bereikt.
 - Cachegegevens worden bewaard via Home Assistant Storage (`.storage`), in plaats van in een cachemap binnen de integratie.
 
 ## Installatie
@@ -76,6 +92,12 @@ Selecteer het gewenste scan-interval voor het ophalen van gegevens bij de logger
 
 ![Selecteren van het scan-interval](screenshots/scan-interval-selection.png)
 
+#### Bus-Low-Fail-vermogensbevestiging instellen
+
+Met deze instellingen bepaalt FP4All Local wanneer een herstel na een Bus-Low-Fail-melding als bevestigd wordt geregistreerd. De omvormer moet bedrijfsmodus 1 (Normal Operation) melden én gedurende de ingestelde tijd voldoende werkelijk vermogen leveren. De ingestelde vermogensgrens en bevestigingsduur bepalen samen wanneer het herstel wordt bevestigd. De integratie zet de bedrijfsmodus zelf niet; deze moet door de logger worden gemeld.
+
+![Instelling Bus-Low-Fail-vermogensbevestiging](screenshots/Bus-Low-Fail-vermogensbevestiging.png)
+
 ## Meerdere FP4All-loggers
 
 Je kunt meerdere FP4All-loggers toevoegen via het configuratiescherm van de integratie. Voeg iedere logger afzonderlijk toe met het bijbehorende lokale IP-adres.
@@ -98,24 +120,63 @@ De voorbeeldwaarde is uitsluitend ter illustratie.
 
 ## Screenshots
 
-### 1. Hoofdoverzicht en loggers toevoegen
+### 1. Configuratie en sensoroverzicht
 
 ![FP4All Local sensorenoverzicht en configuratie](screenshots/systeminfo.png)
 
-Deze afbeelding toont de FP4All-sensoren in Home Assistant en het scherm waarmee je eventueel extra FP4All-loggers kunt toevoegen.
+Deze afbeelding toont de FP4All-sensoren in Home Assistant en het scherm waarmee je extra FP4All-loggers kunt toevoegen.
 
-### 2. Apparaat- en sensorinformatie
+### 2. Statuspaneel en activiteit
 
-![FP4All Local apparaatinformatie en sensorinformatie](screenshots/sensoreninfo.png)
+![FP4All Local statuspaneel](screenshots/Statuspanel.png)
 
-De apparaatinformatie toont onder andere het type, de firmwareversie van de FP4All-logger en het serienummer van de omvormer. De herkenbare naam kan het omvormertype en de laatste vier cijfers van het serienummer bevatten.
+Het statuspaneel brengt de belangrijkste informatie bij elkaar: apparaatgegevens, bedrijfsmodus, Bus-Low-Fail-status, communicatiestatus en foutlogboek. Rechts staan gebeurtenissen zoals zonsopkomst, zonsondergang en de laatst geregistreerde fout- of herstelmelding. De getoonde waarden zijn voorbeelden van één meetmoment.
 
-### 3. Aanvullende sensorinformatie
+### 4. Sensoroverzichten van verschillende omvormers
 
-![Aanvullende FP4All Local sensorinformatie](screenshots/sensoreninfo1.png)
+![Sensoroverzicht SMA-omvormer](screenshots/Sensor.png)
 
-Deze tweede afbeelding vult de sensorinformatie aan die niet op één afbeelding paste.
+Voorbeeld van apparaatinformatie en sensoren van een SMA-omvormer, waaronder AC-frequentie, AC-spanning, AC-stroom, bedrijfsuren, CO₂-besparing, energie vandaag en maximaal vermogen vandaag.
 
+![Sensoroverzicht PHOENIXTEC-omvormer](screenshots/sensorinfo.png)
+
+Voorbeeld van apparaatinformatie en actuele sensoren van een PHOENIXTEC PV 2800, waaronder AC-frequentie, AC-spanning, AC-stroom en bedrijfsuren.
+
+![Aanvullende sensoren en energiegegevens](screenshots/Sensor1.png)
+
+Dit vervolg toont onder andere opgewekte energie vandaag, PV-spanning, PV-startspanning, startvertraging, temperatuur, tijdstempel, tijdstip maximaal vermogen en totalen.
+
+#### Grafieken en meetgeschiedenis
+
+![AC-stroom met historische grafiek](screenshots/current.png)
+
+Deze grafiek toont de gemeten AC-stroom en het verloop daarvan in Home Assistant.
+
+![PV-spanning met historische grafiek](screenshots/pvvolt.png)
+
+Deze grafiek toont de DC-spanning van de zonnepanelen (PV Voltage) in de tijd.
+
+![Historie van opgewekte energie](screenshots/pwrhistory.png)
+
+Voorbeeld van de historische weergave van de dagelijks opgewekte energie.
+
+### 5. Maximaal vermogen vandaag
+
+![Max Power Today met tijdstip](screenshots/max%20power.png)
+
+De sensor **Maximum Power Today** toont het hoogste vermogen dat vandaag is gemeten. **Time reached** geeft het tijdstip waarop dit maximum is bereikt.
+
+## Status-, fout- en vermogensinformatie (vanaf 3.2.0)
+
+De integratie biedt aanvullende statusinformatie voor de logger en omvormer, waaronder de Bus-Low-Fail-status en beschikbare foutregistraties. De foutregistratie kan onder andere detectie- en hersteltijden, een foutcode, omschrijving, classificatie en aantal meldingen bevatten, voor zover deze gegevens door de logger worden aangeleverd.
+
+FP4All meldt niet voor iedere storing een afzonderlijk herstelbericht. De integratie registreert daarom aanvullend herstel-/statusinformatie op basis van beschikbare gegevens. Dit is een aanvullende indicatie en geen gegarandeerd of officieel herstelbericht van FP4All. De bedrijfsmodustekst `status 1` kan erop wijzen dat de omvormer actief is, maar is op zichzelf geen sluitend bewijs dat een eerdere storing volledig is hersteld.
+
+De sensor **Max Power Today** blijft een numerieke vermogenssensor, zodat de waarde bruikbaar blijft in grafieken. Het bijbehorende attribuut `time` bevat het tijdstip waarop het dagmaximum is bereikt. Daarnaast blijft de afzonderlijke sensor **Max Power Time** beschikbaar voor weergave van dat tijdstip.
+
+Bij het opstarten in de ochtend worden **AC-spanning en AC-frequentie** bijgewerkt zodra de logger geldige, positieve meetwaarden doorgeeft. Hiervoor hoeft de omvormer nog niet in bedrijfsmodus 1 (Normal Operation) te staan. Tijdelijke nulwaarden of ongeldige waarden vervangen de laatst bekende geldige meetwaarden niet. **Totaaltellers en bedrijfsurentellers** worden wel pas bijgewerkt wanneer de omvormer bedrijfsmodus 1 meldt. Zo worden deze tellers niet onnodig bijgewerkt tijdens de opstartfase.
+
+De totale energieteller wordt berekend door de hoge (`ETOTALH`) en lage (`ETOTALL`) tellerwaarde van de FP4All-logger bij elkaar op te tellen. Beide waarden kunnen tegelijk een waarde bevatten; de integratie telt ze samen op en toont het resultaat als `total`.
 
 ## Communicatieverlies en herstel
 
@@ -129,16 +190,6 @@ Wanneer de verbinding terugkeert, haalt de integratie opnieuw actuele gegevens o
 
 De cache helpt bij tijdelijk communicatieverlies en bij een herstart van Home Assistant. De opgeslagen waarden zijn laatst bekende waarden en hoeven dus niet de actuele fysieke situatie weer te geven zolang communicatie ontbreekt.
 
-## Voorbeelden van meetgegevens en grafieken
-In de map screenshots staan voorbeelden van meetgegevens en daggrafieken van de installatie.
-
-Deze voorbeelden tonen onder andere:
-- Stroom
-- Vermogen
-- DC-spanning van de omvormer
-
-De grafieken geven een indruk van de beschikbare meetgegevens en hoe deze in Home Assistant kunnen worden weergegeven. De daadwerkelijke grafieken en historische gegevens zijn afhankelijk van de beschikbare sensoren, recorder-instellingen en de configuratie van Home Assistant.
-
 ## Opslag
 
 Vanaf versie 3.1.12 gebruikt FP4All Local Home Assistant Storage (`.storage`) voor het bewaren van cachegegevens. De integratie gebruikt daarvoor de opslagvoorziening van Home Assistant. Cachebestanden worden niet langer als onderdeel van de integratiemap bijgehouden.
@@ -150,7 +201,7 @@ Maak bij updates altijd eerst een back-up. Verwijder of bewerk bestanden in `.st
 
 De integratie is oorspronkelijk ontwikkeld en getest met een oudere generatie FP4All-unit.
 
-**Versie 3.1.14 is door de maintainer getest op het testsysteem.** De volgende controles zijn succesvol uitgevoerd:
+**Versie 3.2.0 is door de maintainer getest op zowel TEST als OPR.** De volgende controles zijn succesvol uitgevoerd:
 
 - De integratie opnieuw laden (reload).
 - Home Assistant volledig herstarten.
@@ -159,13 +210,13 @@ De integratie is oorspronkelijk ontwikkeld en getest met een oudere generatie FP
 - De UTP-kabel opnieuw aansluiten en controleren dat de verbinding automatisch herstelt.
 - Controleren dat de sensoren na herstel weer actuele gegevens ontvangen.
 
-Tijdens deze tests kwamen de sensoren na reload, herstart en herstel van de netwerkverbinding weer beschikbaar en werden de updates hervat.
+Tijdens deze tests kwamen de sensoren na reload, herstart en herstel van de netwerkverbinding weer beschikbaar en werden de updates hervat. Ook is gecontroleerd dat AC-spanning en AC-frequentie al vóór bedrijfsmodus 1 worden bijgewerkt zodra geldige positieve waarden beschikbaar zijn. De hoge en lage energietellerwaarden zijn beide aanwezig geweest en werden correct opgeteld in `total`.
 
 **Nieuwere generaties FP4All-loggers zijn niet afzonderlijk getest.** De webpagina's en bediening lijken op basis van visuele vergelijking sterk op die van de geteste generatie, maar dat is op zichzelf geen bewijs van compatibiliteit. De werking op nieuwere hardware blijft daarom onbevestigd totdat iemand die uitvoering daadwerkelijk test.
 
-## Toekomstige uitbreidingen
+## Nog niet beschikbare functies
 
-Historische energiegegevens, systeemmeldingen en aanvullende statusinformatie zijn momenteel niet beschikbaar. Deze functies worden pas toegevoegd wanneer ze volledig zijn uitgewerkt en getest.
+Historische energiegegevens zijn momenteel niet als afzonderlijke historische downloadfunctie beschikbaar. De aanvullende status- en foutinformatie, waaronder Bus-Low-Fail en foutregistraties, is vanaf versie 3.2.0 wel opgenomen.
 
 ## Problemen oplossen
 
@@ -184,13 +235,27 @@ Historische energiegegevens, systeemmeldingen en aanvullende statusinformatie zi
 
 ## Versie
 
-**FP4All Local 3.1.14**
+**FP4All Local 3.2.0**
 
 Local · Realtime · No Cloud Required
 
 ---
 <a id="english"></a>
 ## 🇬🇧 English
+
+## Contents
+
+- [Features](#features)
+- [Installation](#installation-1)
+- [Step-by-step configuration](#step-by-step-configuration)
+- [Multiple FP4All loggers](#multiple-fp4all-loggers)
+- [Screenshots and sensor overviews](#screenshots-1)
+- [Maximum power today](#5-maximum-power-today)
+- [Bus-Low-Fail power confirmation](#6-bus-low-fail-power-confirmation-setting)
+- [Status, fault and power information](#status-fault-and-power-information-from-320)
+- [Communication loss and recovery](#communication-loss-and-recovery)
+- [Storage and troubleshooting](#storage-1)
+
 
 
 **Local, realtime Home Assistant integration for FP4All PV inverter loggers — no PVOutput required.**
@@ -217,6 +282,8 @@ This is normally during daylight hours, when the inverter is active (usually bet
 - Existing entity IDs are intended to remain unchanged when Friendly Names are improved.
 - Last known valid sensor values remain available during temporary communication failures.
 - Communication status indicates when the logger is unavailable and when communication is restored.
+- Additional status and fault information, including Bus-Low-Fail status and recorded fault messages.
+- Today's maximum power is recorded with the time at which the maximum was reached.
 - Cache data is stored using Home Assistant Storage (`.storage`), not in a cache directory inside the integration folder.
 
 <a id="installation"></a>
@@ -266,6 +333,12 @@ Select the desired scan interval for retrieving data from the logger. A shorter 
 
 ![Selecting the scan interval](screenshots/scan-interval-selection.png)
 
+#### Configure Bus-Low-Fail power confirmation
+
+These settings determine when FP4All Local records a recovery after a Bus-Low-Fail event as confirmed. The inverter must report operating mode 1 (Normal Operation) and deliver sufficient actual power for the configured duration. The recovery power threshold and confirmation duration together determine when recovery is confirmed. The integration does not set the operating mode itself; the logger must report it.
+
+![Bus-Low-Fail power confirmation settings](screenshots/Bus-Low-Fail-vermogensbevestiging.png)
+
 ## Multiple FP4All loggers
 
 You can add multiple FP4All loggers through the integration configuration screen. Add each logger separately using its local IP address.
@@ -288,25 +361,63 @@ The value is illustrative only.
 
 ## Screenshots
 
-### 1. Sensor overview and adding loggers
+### 1. Configuration and sensor overview
 
-
-![FP4All Local sensorenoverzicht en configuratie](screenshots/systeminfo.png)
+![FP4All Local sensor overview and configuration](screenshots/systeminfo.png)
 
 This image shows the FP4All sensors in Home Assistant and the screen used to add additional FP4All loggers.
 
-### 2. Device and sensor information
+### 2. Status panel and activity
 
+![FP4All Local status panel](screenshots/Statuspanel.png)
 
-![FP4All Local device information and sensor details](screenshots/sensoreninfo.png)
+The status panel brings together key information: device details, operating mode, Bus-Low-Fail status, communication status and the error log. The activity panel shows events such as sunrise, sunset and the most recently recorded fault or recovery message. The displayed values are examples from one point in time.
 
-Device information may include the inverter type, FP4All logger firmware version, and inverter serial number. Readable names can include the inverter type and the last four serial digits.
+### 4. Sensor overviews for different inverters
 
-### 3. Additional sensor information
+![SMA inverter sensor overview](screenshots/Sensor.png)
 
-![Additional FP4All Local sensor information](screenshots/sensoreninfo1.png)
+Example of device information and sensors for an SMA inverter, including AC frequency, AC voltage, AC current, operating hours, CO₂ savings, energy today and maximum power today.
 
-This second image supplements the sensor information that did not fit in a single screenshot.
+![PHOENIXTEC inverter sensor overview](screenshots/sensorinfo.png)
+
+Example of device information and current sensors for a PHOENIXTEC PV 2800, including AC frequency, AC voltage, AC current and operating hours.
+
+![Additional sensors and energy data](screenshots/Sensor1.png)
+
+This continuation shows, among other values, energy generated today, PV voltage, PV startup voltage, start delay, temperature, timestamp, the time maximum power was reached and cumulative totals.
+
+#### Graphs and measurement history
+
+![AC current history graph](screenshots/current.png)
+
+This graph shows the measured AC current and how it changes over time in Home Assistant.
+
+![PV voltage history graph](screenshots/pvvolt.png)
+
+This graph shows the solar panels' DC voltage (PV Voltage) over time.
+
+![Generated energy history](screenshots/pwrhistory.png)
+
+Example of the historical view of energy generated during the day.
+
+### 5. Maximum power today
+
+![Max Power Today and time reached](screenshots/max%20power.png)
+
+The **Maximum Power Today** sensor shows the highest power measured today. **Time reached** shows when that maximum was reached.
+
+## Status, fault and power information (from 3.2.0)
+
+The integration provides additional logger and inverter status information, including Bus-Low-Fail status and available fault records. Depending on the data supplied by the logger, a fault record may include detection and recovery times, a fault code, description, classification and occurrence count.
+
+FP4All does not provide a separate recovery message for every fault. The integration therefore records supplementary recovery/status information based on the available data. This is an additional indication, not a guaranteed or official FP4All recovery message. The operating-mode text `status 1` may indicate that the inverter is active, but it is not conclusive proof that a previous fault has been fully cleared.
+
+The **Max Power Today** sensor remains a numeric power sensor, preserving its usefulness in graphs. Its `time` attribute contains the time at which the daily maximum was reached. The separate **Max Power Time** sensor is also retained for displaying that time.
+
+During morning startup, **AC voltage and AC frequency** are updated as soon as the logger provides valid, positive measurements. The inverter does not need to be in operating mode 1 (Normal Operation) for these live grid measurements. Temporary zero or invalid readings do not overwrite the last known valid measurements. **Cumulative counters and operating-hour counters**, however, are updated only when the inverter reports operating mode 1. This prevents those counters from being updated unnecessarily during startup.
+
+The total energy counter is calculated by adding the FP4All logger's high (`ETOTALH`) and low (`ETOTALL`) counter values. Both values can contain a value at the same time; the integration adds them together and exposes the result as `total`.
 
 ## Communication loss and recovery
 
@@ -321,16 +432,6 @@ When communication returns, the integration retrieves current data and restores 
 The cache helps during temporary communication loss and Home Assistant restarts. Cached values are the last known values and may not represent the current physical situation while communication is unavailable.
 
 
-## Examples of measurements and graphs
-
-The screenshots folder contains examples of measurements and daily graphs from the installation.
-These examples include:
-- Current
-- Power
-- DC voltage of the inverter
-
-The graphs provide an impression of the available measurements and how they can be displayed in Home Assistant. The actual graphs and historical data depend on the available sensors, recorder settings and Home Assistant configuration.
-
 ## Storage
 
 Starting with version 3.1.12, FP4All Local uses Home Assistant Storage (`.storage`) to retain cache data. It uses Home Assistant's storage facility. Cache files are no longer maintained inside the integration directory.
@@ -341,7 +442,7 @@ Always create a backup before upgrading. Do not manually edit or remove files in
 
 The integration was originally developed and tested with an older generation FP4All unit.
 
-**Version 3.1.14 has been tested by the maintainer on the test system.** The following checks were completed successfully:
+**Version 3.2.0 has been tested by the maintainer on both TEST and OPR.** The following checks were completed successfully:
 
 - Reloading the integration.
 - Restarting Home Assistant completely.
@@ -350,13 +451,13 @@ The integration was originally developed and tested with an older generation FP4
 - Reconnecting the Ethernet cable and confirming that communication is restored automatically.
 - Confirming that the sensors receive current data again after recovery.
 
-During these tests, the sensors became available again after reload, restart, and network recovery, and updates resumed.
+During these tests, the sensors became available again after reload, restart, and network recovery, and updates resumed. It was also verified that AC voltage and frequency update before operating mode 1 as soon as valid positive values are available. Both high and low energy counter values were present and were correctly added together in `total`.
 
 **Newer FP4All hardware generations have not been tested separately.** Their web pages and controls appear visually similar to those of the tested generation, but visual similarity alone does not prove compatibility. Compatibility with newer hardware remains unconfirmed until that hardware is tested.
 
-## Future improvements
+## Features not yet available
 
-Historical energy data, system messages, and additional status information are not currently available. These features will be added only when they are fully implemented and tested.
+Historical energy data is not currently available as a separate historical download feature. Additional status and fault information, including Bus-Low-Fail and fault records, is included from version 3.2.0.
 
 ## Troubleshooting
 
@@ -375,6 +476,6 @@ Historical energy data, system messages, and additional status information are n
 
 ## Version
 
-**FP4All Local 3.1.14**
+**FP4All Local 3.2.0**
 
 Local · Realtime · No Cloud Required
