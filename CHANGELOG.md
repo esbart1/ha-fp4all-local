@@ -16,6 +16,7 @@ All notable changes to FP4All Local are documented in this file.
 - Kept the agreed Status and Production sensor categorization and existing entity IDs.
 - Updated live AC voltage and frequency as soon as valid positive readings are available, without waiting for operating mode 1; temporary zero/invalid readings retain the last valid values. Cumulative energy and operating-hour counters remain gated until Normal Operation (mode 1).
 - Combined the FP4All high (`ETOTALH`) and low (`ETOTALL`) energy counter values by adding them together and exposing the result as `total`.
+- Moved the legacy cache file existence check into the executor thread together with the file read, avoiding filesystem access on Home Assistant's event loop.
 - Version 3.2.0 verified by the maintainer on both TEST and OPR, including morning startup behavior and the combined high/low energy total.
 
 #### Nederlands
@@ -28,6 +29,7 @@ All notable changes to FP4All Local are documented in this file.
 - De afgesproken sensorindeling Status en Productie en bestaande entity-ID's behouden.
 - AC-spanning en AC-frequentie worden bijgewerkt zodra geldige positieve meetwaarden beschikbaar zijn, zonder te wachten op bedrijfsmodus 1; tijdelijke nulwaarden/ongeldige waarden behouden de laatst geldige waarden. Totaalstanden en bedrijfsurentellers blijven geblokkeerd totdat Normal Operation (modus 1) wordt gemeld.
 - De hoge (`ETOTALH`) en lage (`ETOTALL`) energietellerwaarden van de FP4All-logger worden bij elkaar opgeteld en als `total` aangeboden.
+- De controle of het legacy-cachebestand bestaat is samen met het uitlezen van het bestand naar een executor-thread verplaatst. Hierdoor vinden deze bestandsbewerkingen niet plaats op de eventloop van Home Assistant.
 - Versie 3.2.0 is door de maintainer gecontroleerd op zowel TEST als OPR, inclusief het opstartgedrag in de ochtend en het optellen van de hoge en lage energieteller in `total`.
 
 ## [3.1.14]
